@@ -7,201 +7,194 @@
 
 const CONFIG = {
 
-    /* ========================================
-       A. IMAGE ASSETS
-       ======================================== */
+    // ========================================
+    // A. IMAGE ASSETS
+    // ========================================
 
     assets: {
 
-        // Replace these paths with your PNG files.
+        // CUSTOMIZATION: Runner image.
         runner: "assets/runner.png",
-        obstacle1: "assets/obstacle1.png",
-        obstacle2: "assets/obstacle2.png",
-        background: "assets/background.png",
-        doodad1: "assets/doodad1.png",
-        doodad2: "assets/doodad2.png"
 
+        // CUSTOMIZATION: First obstacle image.
+        obstacle1: "assets/obstacle1.png",
+
+        // CUSTOMIZATION: Second obstacle image.
+        obstacle2: "assets/obstacle2.png",
+
+        // CUSTOMIZATION: Background image.
+        background: "assets/background.png",
+
+        // CUSTOMIZATION: First decorative image.
+        doodad1: "assets/doodad1.png",
+
+        // CUSTOMIZATION: Second decorative image.
+        doodad2: "assets/doodad2.png"
     },
 
 
-    /* ========================================
-       B. RUNNER
-       ======================================== */
+    // ========================================
+    // B. RUNNER
+    // ========================================
 
     runner: {
 
-        // Horizontal position of the character.
-        x: 145,
+        // Horizontal starting position.
+        x: 125,
 
-        // Vertical adjustment relative to the ground.
+        // Vertical distance above the ground.
         yOffset: 0,
 
-        // Maximum character dimensions.
-        maxWidth: 85,
+        // Maximum image width.
+        maxWidth: 80,
+
+        // Maximum image height.
         maxHeight: 75,
 
-        // Image positioning adjustments.
+        // Horizontal image adjustment.
         imageOffsetX: 0,
-        imageOffsetY: 30,
+
+        // Vertical image adjustment.
+        imageOffsetY: 10,
 
         // Jumping strength.
-        jumpStrength: 720,
+        jumpStrength: 690,
 
-        // Gravity pulling the character downward.
+        // Gravity strength.
         gravity: 1900,
 
-        // Collision hitbox adjustments.
-        hitboxPaddingX: 12,
-        hitboxPaddingY: 10
+        // Horizontal collision padding.
+        hitboxPaddingX: 10,
 
+        // Vertical collision padding.
+        hitboxPaddingY: 9
     },
 
 
-    /* ========================================
-       C. OBSTACLE 1
-       ======================================== */
+    // ========================================
+    // C. OBSTACLE 1
+    // ========================================
 
     obstacle1: {
 
-        maxWidth: 115,
+        maxWidth: 95,
         maxHeight: 95,
 
         imageOffsetX: 0,
-        imageOffsetY: 30,
+        imageOffsetY: 10,
+
+        groundOffset: 0,
+
+        hitboxPaddingX: 10,
+        hitboxPaddingY: 10
+    },
+
+
+    // ========================================
+    // D. OBSTACLE 2
+    // ========================================
+
+    obstacle2: {
+
+        maxWidth: 100,
+        maxHeight: 100,
+
+        imageOffsetX: 0,
+        imageOffsetY: 10,
 
         groundOffset: 0,
 
         hitboxPaddingX: 12,
-        hitboxPaddingY: 10
-
+        hitboxPaddingY: 9
     },
 
 
-    /* ========================================
-       D. OBSTACLE 2
-       ======================================== */
-
-    obstacle2: {
-
-        maxWidth: 125,
-        maxHeight: 95,
-
-        imageOffsetX: 0,
-        imageOffsetY: 30,
-
-        groundOffset: 0,
-
-        hitboxPaddingX: 14,
-        hitboxPaddingY: 10
-
-    },
-
-
-    /* ========================================
-       E. BACKGROUND
-       ======================================== */
+    // ========================================
+    // E. BACKGROUND
+    // ========================================
 
     background: {
 
         offsetX: 0,
         offsetY: 0,
 
-        // Additional background image scaling.
         scale: 1,
 
-        // Slow movement creates distant scenery.
-        scrollSpeed: 12,
+        scrollSpeed: 35,
 
-        // Color used when the PNG is unavailable.
-        fallbackColor: "#f8e8df",
+        fallbackColor: "#f9e8dd",
 
-        // Supported values: center, top, bottom.
         alignment: "center"
-
     },
 
 
-    /* ========================================
-       F. DOODAD 1
-       ======================================== */
+    // ========================================
+    // F. DOODAD 1
+    // ========================================
 
     doodad1: {
 
-        // Individual decorative placement.
-        x: 630,
-        y: 285,
+        x: 0,
+        y: 205,
 
-        maxWidth: 190,
-        maxHeight: 115,
+        maxWidth: 230,
+        maxHeight: 145,
 
         imageOffsetX: 0,
         imageOffsetY: 0,
 
-        // The sofa appears as an individual decoration.
-        repeat: false,
+        repeat: true,
 
-        spacing: 0,
+        spacing: 120,
 
-        // Slow background movement.
-        scrollSpeed: 0.2
-
+        scrollSpeed: 65
     },
 
 
-    /* ========================================
-       G. DOODAD 2
-       ======================================== */
+    // ========================================
+    // G. DOODAD 2
+    // ========================================
 
     doodad2: {
 
         x: 0,
-        y: 290,
+        y: 305,
 
         maxWidth: 105,
-        maxHeight: 105,
+        maxHeight: 85,
 
         imageOffsetX: 0,
         imageOffsetY: 0,
 
-        // Repeated furniture decorations.
         repeat: true,
 
-        // Distance between furniture images.
-        spacing: 155,
+        spacing: 145,
 
-        // Moves faster than the distant sofa.
-        scrollSpeed: 0.55
-
+        scrollSpeed: 115
     },
 
 
-    /* ========================================
-       H. GAMEPLAY
-       ======================================== */
+    // ========================================
+    // H. GAMEPLAY
+    // ========================================
 
     gameplay: {
 
-        // Initial obstacle movement speed.
-        startingSpeed: 320,
+        startingSpeed: 330,
 
-        // Maximum movement speed.
-        maxSpeed: 600,
+        maxSpeed: 700,
 
-        // Speed increase per second.
-        difficultyIncrease: 8,
+        difficultyIncrease: 12,
 
-        // Minimum distance between obstacle spawns.
-        minObstacleSpacing: 500,
+        minObstacleSpacing: 340,
 
-        // Maximum distance between obstacle spawns.
-        maxObstacleSpacing: 760
-
+        maxObstacleSpacing: 540
     },
 
 
-    /* ========================================
-       I. DEBUG — HITBOX VISUALIZATION
-       ======================================== */
+    // ========================================
+    // I. DEBUG
+    // ========================================
 
     debug: {
 
@@ -212,7 +205,6 @@ const CONFIG = {
         obstacleHitboxColor: "#FF0000",
 
         hitboxLineWidth: 2
-
     }
 
 };
@@ -225,7 +217,7 @@ const CONFIG = {
 
 
 /* ============================================
-   1. HTML ELEMENTS
+   1. CANVAS AND HTML ELEMENTS
    ============================================ */
 
 const canvas = document.getElementById("gameCanvas");
@@ -241,116 +233,121 @@ const overlayMessage = document.getElementById("overlayMessage");
 const startButton = document.getElementById("startButton");
 const assetStatus = document.getElementById("assetStatus");
 
+const gameTitle = document.getElementById("gameTitle");
+const gameDescription = document.getElementById("gameDescription");
+const gameInstructions = document.getElementById("gameInstructions");
 
-/* ============================================
-   2. GAME DIMENSIONS
-   ============================================ */
+const WIDTH = 960;
+const HEIGHT = 450;
 
-// Keep the original logical Canvas resolution.
-const GAME_WIDTH = 960;
-const GAME_HEIGHT = 450;
-
-// Ground position.
 const GROUND_Y = 385;
 
-// Persistent high score storage key.
-const STORAGE_KEY = "runHamsterRunHighScore";
+canvas.width = WIDTH;
+canvas.height = HEIGHT;
+
+// Prevent page scrolling while using jump keys.
+document.addEventListener("keydown", function (event) {
+
+    if (
+        event.code === "Space" ||
+        event.code === "ArrowUp"
+    ) {
+        event.preventDefault();
+    }
+
+});
+
+// Check required HTML elements.
+if (
+    !canvas ||
+    !ctx ||
+    !scoreDisplay ||
+    !highScoreDisplay ||
+    !gameOverlay ||
+    !overlayTitle ||
+    !overlayMessage ||
+    !startButton ||
+    !assetStatus ||
+    !gameTitle ||
+    !gameDescription ||
+    !gameInstructions
+) {
+    throw new Error("A required HTML game element is missing.");
+}
 
 
 /* ============================================
-   3. GAME STATE
+   2. GAME STATE
    ============================================ */
 
 let gameState = "ready";
 
-let score = 0;
-let highScore = loadHighScore();
+let currentScore = 0;
+let highScore = 0;
 
-let speed = CONFIG.gameplay.startingSpeed;
+let gameSpeed = CONFIG.gameplay.startingSpeed;
+
+let previousTime = 0;
+let animationFrameId = null;
+
+let obstacleTimer = 0;
+let nextObstacleDistance = 420;
+
+let backgroundPosition = 0;
+
+let doodad1Position = 0;
+let doodad2Position = 0;
 
 let elapsedTime = 0;
 
-let lastFrameTime = 0;
+let runner = {
 
-let animationFrameId = null;
+    x: CONFIG.runner.x,
 
-let runnerVelocityY = 0;
-let runnerOnGround = true;
+    y: GROUND_Y,
 
-let runnerAnimationTime = 0;
+    velocityY: 0,
 
-// Obstacles currently visible in the game.
+    width: 76,
+
+    height: 76,
+
+    grounded: true,
+
+    animationTime: 0
+};
+
 let obstacles = [];
 
-// Distance remaining before the next obstacle.
-let spawnDistanceRemaining = 0;
+let assetImages = {};
 
-// Independent scenery movement.
-const doodadOffsets = {
-    doodad1: 0,
-    doodad2: 0
-};
+let assetLoadedCount = 0;
+let assetFailedCount = 0;
 
-let backgroundOffset = 0;
+let lastObstacleType = 0;
 
 
 /* ============================================
-   4. IMAGE ASSETS
+   3. HIGH SCORE STORAGE
    ============================================ */
 
-// All six image identifiers remain generic.
-
-const images = {
-    runner: null,
-    obstacle1: null,
-    obstacle2: null,
-    background: null,
-    doodad1: null,
-    doodad2: null
-};
-
-const imageStatus = {
-    runner: "loading",
-    obstacle1: "loading",
-    obstacle2: "loading",
-    background: "loading",
-    doodad1: "loading",
-    doodad2: "loading"
-};
-
-const assetNames = [
-    "runner",
-    "obstacle1",
-    "obstacle2",
-    "background",
-    "doodad1",
-    "doodad2"
-];
-
-let loadedAssetCount = 0;
-
-
-/* ============================================
-   5. LOCAL STORAGE
-   ============================================ */
+const HIGH_SCORE_KEY = "runHamsterRunHighScore";
 
 function loadHighScore() {
 
     try {
 
-        const savedScore = Number(
-            localStorage.getItem(STORAGE_KEY)
-        );
+        const savedScore = localStorage.getItem(HIGH_SCORE_KEY);
 
-        return Number.isFinite(savedScore) && savedScore >= 0
-            ? savedScore
-            : 0;
+        highScore = Math.max(0, Number(savedScore) || 0);
 
     } catch (error) {
 
-        return 0;
+        highScore = 0;
 
     }
+
+    updateScoreDisplay();
 
 }
 
@@ -360,87 +357,63 @@ function saveHighScore() {
     try {
 
         localStorage.setItem(
-            STORAGE_KEY,
+            HIGH_SCORE_KEY,
             String(highScore)
         );
 
     } catch (error) {
 
-        // The game remains playable if storage is unavailable.
+        // The game continues even if storage is unavailable.
 
     }
 
 }
 
 
-/* ============================================
-   6. SCORE DISPLAY
-   ============================================ */
-
 function updateScoreDisplay() {
 
-    scoreDisplay.textContent = Math.floor(score);
+    scoreDisplay.textContent = Math.floor(currentScore);
 
     highScoreDisplay.textContent = Math.floor(highScore);
 
 }
 
 
-updateScoreDisplay();
-
-
 /* ============================================
-   7. IMAGE LOADING
+   4. IMAGE LOADING
    ============================================ */
 
-function updateAssetStatus() {
-
-    loadedAssetCount = 0;
-
-    let loadingCount = 0;
-
-    for (const key of assetNames) {
-
-        if (imageStatus[key] !== "loading") {
-
-            loadedAssetCount++;
-
-        } else {
-
-            loadingCount++;
-
-        }
-
-    }
-
-    if (loadingCount > 0) {
-
-        assetStatus.textContent =
-            "Loading graphics...";
-
-    } else {
-
-        assetStatus.textContent =
-            "Ready! Built-in graphics are available for missing images.";
-
-    }
-
-}
+const assetKeys = [
+    "runner",
+    "obstacle1",
+    "obstacle2",
+    "background",
+    "doodad1",
+    "doodad2"
+];
 
 
 function loadAssets() {
 
-    for (const key of assetNames) {
+    assetKeys.forEach(function (key) {
 
         const image = new Image();
 
-        images[key] = image;
+        assetImages[key] = {
 
-        imageStatus[key] = "loading";
+            image: image,
+
+            loaded: false,
+
+            failed: false
+
+        };
 
         image.onload = function () {
 
-            imageStatus[key] = "loaded";
+            assetImages[key].loaded = true;
+
+            assetLoadedCount++;
 
             updateAssetStatus();
 
@@ -448,917 +421,224 @@ function loadAssets() {
 
         image.onerror = function () {
 
-            imageStatus[key] = "fallback";
+            assetImages[key].failed = true;
+
+            assetFailedCount++;
 
             updateAssetStatus();
 
         };
 
-        const path = CONFIG.assets[key];
+        image.src = CONFIG.assets[key];
 
-        if (typeof path !== "string" || path.trim() === "") {
-
-            imageStatus[key] = "fallback";
-
-            updateAssetStatus();
-
-            continue;
-
-        }
-
-        image.src = path;
-
-    }
+    });
 
 }
 
 
-/* ============================================
-   8. FALLBACK IMAGE DIMENSIONS
-   ============================================ */
+function updateAssetStatus() {
 
-// These dimensions also determine the aspect ratio
-// used when an image is not available.
+    const total = assetKeys.length;
 
-function getFallbackSize(key) {
+    const finished = assetLoadedCount + assetFailedCount;
 
-    switch (key) {
+    if (finished < total) {
 
-        case "runner":
-            return { width: 110, height: 90 };
+        assetStatus.textContent =
+            "Loading game graphics... " + finished + "/" + total;
 
-        case "obstacle1":
-            return { width: 100, height: 85 };
+    } else if (assetFailedCount === 0) {
 
-        case "obstacle2":
-            return { width: 115, height: 85 };
-
-        case "background":
-            return { width: 960, height: 450 };
-
-        case "doodad1":
-            return { width: 180, height: 110 };
-
-        case "doodad2":
-            return { width: 110, height: 105 };
-
-        default:
-            return { width: 100, height: 100 };
-
-    }
-
-}
-
-
-/* ============================================
-   9. IMAGE RESIZING
-   ============================================ */
-
-// Fit an image inside its maximum dimensions
-// without stretching or changing its proportions.
-
-function calculateImageSize(key) {
-
-    const image = images[key];
-
-    let originalWidth;
-    let originalHeight;
-
-    if (
-        image &&
-        imageStatus[key] === "loaded" &&
-        image.naturalWidth > 0 &&
-        image.naturalHeight > 0
-    ) {
-
-        originalWidth = image.naturalWidth;
-        originalHeight = image.naturalHeight;
+        assetStatus.textContent =
+            "All graphics loaded successfully!";
 
     } else {
 
-        const fallback = getFallbackSize(key);
-
-        originalWidth = fallback.width;
-        originalHeight = fallback.height;
+        assetStatus.textContent =
+            "Game ready! Using Canvas graphics where images are unavailable.";
 
     }
 
-    let maxWidth;
-    let maxHeight;
+}
 
-    if (key === "background") {
+
+/* ============================================
+   5. IMAGE SIZE CALCULATION
+   ============================================ */
+
+function calculateImageSize(image, maxWidth, maxHeight) {
+
+    const sourceWidth = image.width;
+    const sourceHeight = image.height;
+
+    if (!sourceWidth || !sourceHeight) {
 
         return {
-            width: originalWidth,
-            height: originalHeight
+            width: maxWidth,
+            height: maxHeight
         };
-
-    }
-
-    if (key === "runner") {
-
-        maxWidth = CONFIG.runner.maxWidth;
-        maxHeight = CONFIG.runner.maxHeight;
-
-    } else if (key === "obstacle1") {
-
-        maxWidth = CONFIG.obstacle1.maxWidth;
-        maxHeight = CONFIG.obstacle1.maxHeight;
-
-    } else if (key === "obstacle2") {
-
-        maxWidth = CONFIG.obstacle2.maxWidth;
-        maxHeight = CONFIG.obstacle2.maxHeight;
-
-    } else if (key === "doodad1") {
-
-        maxWidth = CONFIG.doodad1.maxWidth;
-        maxHeight = CONFIG.doodad1.maxHeight;
-
-    } else if (key === "doodad2") {
-
-        maxWidth = CONFIG.doodad2.maxWidth;
-        maxHeight = CONFIG.doodad2.maxHeight;
 
     }
 
     const scale = Math.min(
-        maxWidth / originalWidth,
-        maxHeight / originalHeight
+        maxWidth / sourceWidth,
+        maxHeight / sourceHeight
     );
 
     return {
-        width: originalWidth * scale,
-        height: originalHeight * scale
+
+        width: sourceWidth * scale,
+
+        height: sourceHeight * scale
+
+    };
+
+}
+
+
+function getAssetSize(key, maxWidth, maxHeight) {
+
+    const asset = assetImages[key];
+
+    if (asset && asset.loaded) {
+
+        return calculateImageSize(
+            asset.image,
+            maxWidth,
+            maxHeight
+        );
+
+    }
+
+    return {
+
+        width: maxWidth,
+        height: maxHeight
+
     };
 
 }
 
 
 /* ============================================
-   10. GENERIC ASSET RENDERING
+   6. RUNNER POSITIONING
    ============================================ */
 
-// Draw a PNG if available.
-// Otherwise, draw its built-in Canvas equivalent.
+function updateRunnerDimensions() {
 
-function drawAsset(key, x, y, width, height) {
-
-    const image = images[key];
-
-    if (
-        image &&
-        imageStatus[key] === "loaded" &&
-        image.naturalWidth > 0
-    ) {
-
-        ctx.drawImage(
-            image,
-            x,
-            y,
-            width,
-            height
-        );
-
-        return;
-
-    }
-
-    ctx.save();
-
-    ctx.translate(x, y);
-
-    ctx.scale(
-        width / 100,
-        height / 100
+    const size = getAssetSize(
+        "runner",
+        CONFIG.runner.maxWidth,
+        CONFIG.runner.maxHeight
     );
 
-    if (key === "runner") {
-
-        drawRunnerFallback();
-
-    } else if (key === "obstacle1") {
-
-        drawObstacle1Fallback();
-
-    } else if (key === "obstacle2") {
-
-        drawObstacle2Fallback();
-
-    } else if (key === "doodad1") {
-
-        drawDoodad1Fallback();
-
-    } else if (key === "doodad2") {
-
-        drawDoodad2Fallback();
-
-    }
-
-    ctx.restore();
+    runner.width = size.width;
+    runner.height = size.height;
 
 }
 
-
-/* ============================================
-   11. RUNNER FALLBACK GRAPHICS
-   ============================================ */
-
-// A small cartoon hamster with ears, cheeks,
-// eyes, paws, and a rounded body.
-
-function drawRunnerFallback() {
-
-    const running = runnerOnGround;
-
-    const movement = running
-        ? Math.sin(runnerAnimationTime * 12) * 4
-        : 0;
-
-    // Back feet.
-    ctx.fillStyle = "#b98257";
-
-    ctx.beginPath();
-    ctx.ellipse(32, 78 + movement, 11, 6, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.ellipse(68, 78 - movement, 11, 6, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Body.
-    ctx.fillStyle = "#c99a6b";
-
-    ctx.beginPath();
-    ctx.ellipse(50, 53, 39, 32, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Belly.
-    ctx.fillStyle = "#fff0db";
-
-    ctx.beginPath();
-    ctx.ellipse(55, 63, 25, 17, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Ears.
-    ctx.fillStyle = "#b98257";
-
-    ctx.beginPath();
-    ctx.arc(27, 20, 13, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.arc(69, 20, 13, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = "#f4a6ad";
-
-    ctx.beginPath();
-    ctx.arc(27, 20, 7, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.arc(69, 20, 7, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Head.
-    ctx.fillStyle = "#d6aa7b";
-
-    ctx.beginPath();
-    ctx.ellipse(50, 39, 34, 31, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Face.
-    ctx.fillStyle = "#fff0db";
-
-    ctx.beginPath();
-    ctx.ellipse(59, 47, 21, 18, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Eyes.
-    ctx.fillStyle = "#49342f";
-
-    ctx.beginPath();
-    ctx.arc(56, 34, 3, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Nose.
-    ctx.fillStyle = "#ec8798";
-
-    ctx.beginPath();
-    ctx.arc(76, 45, 4, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Cheek.
-    ctx.fillStyle = "#f4a6ad";
-
-    ctx.beginPath();
-    ctx.arc(65, 54, 6, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Front paws.
-    ctx.fillStyle = "#b98257";
-
-    ctx.beginPath();
-    ctx.ellipse(77, 70, 10, 6, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Simple movement detail.
-    ctx.strokeStyle = "#8b654b";
-    ctx.lineWidth = 2;
-
-    ctx.beginPath();
-    ctx.moveTo(40, 76 + movement);
-    ctx.lineTo(35, 82 + movement);
-    ctx.stroke();
-
-}
-
-
-/* ============================================
-   12. OBSTACLE 1 FALLBACK GRAPHICS
-   ============================================ */
-
-// First obstacle: a recognizable cartoon cat.
-
-function drawObstacle1Fallback() {
-
-    // Body.
-    ctx.fillStyle = "#77717d";
-
-    ctx.beginPath();
-    ctx.ellipse(50, 65, 39, 24, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Head.
-    ctx.beginPath();
-    ctx.arc(53, 35, 29, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Pointed ears.
-    ctx.beginPath();
-    ctx.moveTo(29, 19);
-    ctx.lineTo(30, 0);
-    ctx.lineTo(47, 16);
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.moveTo(58, 16);
-    ctx.lineTo(78, 0);
-    ctx.lineTo(77, 24);
-    ctx.fill();
-
-    // Inner ears.
-    ctx.fillStyle = "#f1a3b2";
-
-    ctx.beginPath();
-    ctx.moveTo(33, 15);
-    ctx.lineTo(34, 7);
-    ctx.lineTo(42, 16);
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.moveTo(65, 17);
-    ctx.lineTo(74, 8);
-    ctx.lineTo(73, 20);
-    ctx.fill();
-
-    // Face.
-    ctx.fillStyle = "#fff0e6";
-
-    ctx.beginPath();
-    ctx.arc(57, 44, 16, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Eyes.
-    ctx.fillStyle = "#302b35";
-
-    ctx.beginPath();
-    ctx.arc(46, 33, 3, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.arc(67, 33, 3, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Nose.
-    ctx.fillStyle = "#e58ba0";
-
-    ctx.beginPath();
-    ctx.arc(57, 44, 4, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Tail.
-    ctx.strokeStyle = "#77717d";
-    ctx.lineWidth = 7;
-    ctx.lineCap = "round";
-
-    ctx.beginPath();
-    ctx.moveTo(17, 67);
-    ctx.quadraticCurveTo(0, 48, 13, 35);
-    ctx.stroke();
-
-    // Feet.
-    ctx.fillStyle = "#f1a3b2";
-
-    ctx.beginPath();
-    ctx.ellipse(31, 83, 10, 5, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.ellipse(71, 83, 10, 5, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-}
-
-
-/* ============================================
-   13. OBSTACLE 2 FALLBACK GRAPHICS
-   ============================================ */
-
-// Second obstacle: a recognizable cartoon dog.
-
-function drawObstacle2Fallback() {
-
-    // Body.
-    ctx.fillStyle = "#bd885e";
-
-    ctx.beginPath();
-    ctx.ellipse(49, 65, 42, 25, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Head.
-    ctx.fillStyle = "#d5a477";
-
-    ctx.beginPath();
-    ctx.arc(55, 36, 30, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Floppy ears.
-    ctx.fillStyle = "#885d48";
-
-    ctx.beginPath();
-    ctx.ellipse(29, 36, 12, 24, -0.3, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.ellipse(81, 36, 12, 24, 0.3, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Muzzle.
-    ctx.fillStyle = "#fff0df";
-
-    ctx.beginPath();
-    ctx.ellipse(65, 51, 20, 15, 0, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Eyes.
-    ctx.fillStyle = "#3c2b25";
-
-    ctx.beginPath();
-    ctx.arc(46, 31, 3, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.arc(66, 31, 3, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Nose.
-    ctx.fillStyle = "#49332d";
-
-    ctx.beginPath();
-    ctx.arc(76, 48, 5, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Mouth.
-    ctx.strokeStyle = "#68483e";
-    ctx.lineWidth = 2;
-
-    ctx.beginPath();
-    ctx.moveTo(76, 53);
-    ctx.lineTo(76, 59);
-    ctx.lineTo(70, 61);
-    ctx.stroke();
-
-    // Legs.
-    ctx.fillStyle = "#a87350";
-
-    ctx.fillRect(23, 70, 12, 18);
-    ctx.fillRect(67, 70, 12, 18);
-
-}
-
-
-/* ============================================
-   14. DOODAD 1 FALLBACK GRAPHICS
-   ============================================ */
-
-// A cozy living room sofa.
-
-function drawDoodad1Fallback() {
-
-    // Sofa back.
-    ctx.fillStyle = "#e99aaa";
-
-    ctx.beginPath();
-    ctx.roundRect(10, 15, 80, 43, 10);
-    ctx.fill();
-
-    // Cushions.
-    ctx.fillStyle = "#f5bdc8";
-
-    ctx.beginPath();
-    ctx.roundRect(17, 21, 31, 30, 7);
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.roundRect(52, 21, 31, 30, 7);
-    ctx.fill();
-
-    // Sofa seat.
-    ctx.fillStyle = "#d98297";
-
-    ctx.beginPath();
-    ctx.roundRect(7, 49, 86, 24, 8);
-    ctx.fill();
-
-    // Armrests.
-    ctx.fillStyle = "#c8758c";
-
-    ctx.beginPath();
-    ctx.roundRect(0, 40, 17, 35, 6);
-    ctx.fill();
-
-    ctx.beginPath();
-    ctx.roundRect(83, 40, 17, 35, 6);
-    ctx.fill();
-
-    // Legs.
-    ctx.fillStyle = "#8b654b";
-
-    ctx.fillRect(15, 72, 8, 12);
-    ctx.fillRect(77, 72, 8, 12);
-
-}
-
-
-/* ============================================
-   15. DOODAD 2 FALLBACK GRAPHICS
-   ============================================ */
-
-// A small piece of household furniture.
-
-function drawDoodad2Fallback() {
-
-    // Tabletop.
-    ctx.fillStyle = "#c99a6b";
-
-    ctx.beginPath();
-    ctx.roundRect(8, 38, 84, 12, 4);
-    ctx.fill();
-
-    // Furniture body.
-    ctx.fillStyle = "#e1b58b";
-
-    ctx.beginPath();
-    ctx.roundRect(17, 50, 66, 34, 5);
-    ctx.fill();
-
-    // Drawer.
-    ctx.fillStyle = "#f5d3b4";
-
-    ctx.beginPath();
-    ctx.roundRect(25, 57, 50, 17, 3);
-    ctx.fill();
-
-    // Handle.
-    ctx.fillStyle = "#8b654b";
-
-    ctx.beginPath();
-    ctx.arc(50, 65, 3, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Legs.
-    ctx.fillStyle = "#956a4d";
-
-    ctx.fillRect(19, 81, 8, 17);
-    ctx.fillRect(73, 81, 8, 17);
-
-}
-
-
-/* ============================================
-   16. BACKGROUND FALLBACK GRAPHICS
-   ============================================ */
-
-// Cozy house interior with a clear running area.
-
-function drawBackgroundFallback(x, width) {
-
-    ctx.save();
-
-    ctx.translate(x, 0);
-
-    ctx.scale(width / GAME_WIDTH, 1);
-
-    // Wall.
-    ctx.fillStyle = CONFIG.background.fallbackColor;
-
-    ctx.fillRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
-
-    // Upper wall decoration.
-    ctx.fillStyle = "#fff5ee";
-
-    ctx.fillRect(0, 0, GAME_WIDTH, 85);
-
-    // Wall trim.
-    ctx.fillStyle = "#e8c6ae";
-
-    ctx.fillRect(0, 80, GAME_WIDTH, 7);
-
-    // Window.
-    ctx.fillStyle = "#b7dce8";
-
-    ctx.fillRect(710, 95, 175, 125);
-
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 8;
-
-    ctx.strokeRect(710, 95, 175, 125);
-
-    // Window dividers.
-    ctx.beginPath();
-
-    ctx.moveTo(797, 95);
-    ctx.lineTo(797, 220);
-
-    ctx.moveTo(710, 157);
-    ctx.lineTo(885, 157);
-
-    ctx.stroke();
-
-    // Window sunlight.
-    ctx.fillStyle = "#fff2b3";
-
-    ctx.beginPath();
-    ctx.arc(850, 125, 15, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Wall picture.
-    ctx.fillStyle = "#c99a6b";
-
-    ctx.fillRect(105, 125, 100, 90);
-
-    ctx.fillStyle = "#fff8f0";
-
-    ctx.fillRect(113, 133, 84, 74);
-
-    // Simple picture decoration.
-    ctx.fillStyle = "#ffb7c9";
-
-    ctx.beginPath();
-    ctx.arc(155, 168, 23, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Floor.
-    ctx.fillStyle = "#d9ae87";
-
-    ctx.fillRect(
-        0,
-        GROUND_Y,
-        GAME_WIDTH,
-        GAME_HEIGHT - GROUND_Y
-    );
-
-    // Floorboard lines.
-    ctx.strokeStyle = "#c69570";
-    ctx.lineWidth = 2;
-
-    for (let y = GROUND_Y + 20; y < GAME_HEIGHT; y += 24) {
-
-        ctx.beginPath();
-
-        ctx.moveTo(0, y);
-        ctx.lineTo(GAME_WIDTH, y);
-
-        ctx.stroke();
-
-    }
-
-    // Ground boundary.
-    ctx.fillStyle = "#b98560";
-
-    ctx.fillRect(0, GROUND_Y, GAME_WIDTH, 6);
-
-    ctx.restore();
-
-}
-
-
-/* ============================================
-   17. BACKGROUND RENDERING
-   ============================================ */
-
-function drawBackground() {
-
-    const image = images.background;
-
-    let tileWidth;
-    let tileHeight;
-
-    let startY;
-
-    if (
-        image &&
-        imageStatus.background === "loaded"
-    ) {
-
-        // Cover-style scaling without distortion.
-        const coverScale = Math.max(
-            GAME_WIDTH / image.naturalWidth,
-            GAME_HEIGHT / image.naturalHeight
-        );
-
-        const scale = coverScale * CONFIG.background.scale;
-
-        tileWidth = image.naturalWidth * scale;
-        tileHeight = image.naturalHeight * scale;
-
-        if (CONFIG.background.alignment === "top") {
-
-            startY = 0;
-
-        } else if (CONFIG.background.alignment === "bottom") {
-
-            startY = GAME_HEIGHT - tileHeight;
-
-        } else {
-
-            startY = (GAME_HEIGHT - tileHeight) / 2;
-
-        }
-
-    } else {
-
-        tileWidth = GAME_WIDTH * CONFIG.background.scale;
-        tileHeight = GAME_HEIGHT * CONFIG.background.scale;
-
-        startY = (GAME_HEIGHT - tileHeight) / 2;
-
-    }
-
-    const offset = (
-        backgroundOffset + CONFIG.background.offsetX
-    ) % tileWidth;
-
-    const startX = -offset;
-
-    // Two or more tiles guarantee horizontal coverage.
-    for (
-        let x = startX;
-        x < GAME_WIDTH;
-        x += tileWidth
-    ) {
-
-        if (
-            image &&
-            imageStatus.background === "loaded"
-        ) {
-
-            ctx.drawImage(
-                image,
-                x,
-                startY + CONFIG.background.offsetY,
-                tileWidth,
-                tileHeight
-            );
-
-        } else {
-
-            drawBackgroundFallback(
-                x,
-                tileWidth
-            );
-
-        }
-
-    }
-
-}
-
-
-/* ============================================
-   18. DOODAD RENDERING
-   ============================================ */
-
-// Doodads use top-left anchors.
-// Their movement is independent of obstacles.
-
-function drawDoodad(key) {
-
-    const settings = CONFIG[key];
-
-    const size = calculateImageSize(key);
-
-    const xOffset = settings.x + settings.imageOffsetX;
-    const yPosition = settings.y + settings.imageOffsetY;
-
-    const offset = doodadOffsets[key];
-
-    if (settings.repeat) {
-
-        // Zero spacing makes neighboring images touch.
-        const step = Math.max(
-            1,
-            size.width + settings.spacing
-        );
-
-        const phase = offset % step;
-
-        let startX = xOffset - phase;
-
-        while (startX > 0) {
-
-            startX -= step;
-
-        }
-
-        for (
-            let x = startX;
-            x < GAME_WIDTH;
-            x += step
-        ) {
-
-            drawAsset(
-                key,
-                x,
-                yPosition,
-                size.width,
-                size.height
-            );
-
-        }
-
-    } else {
-
-        drawAsset(
-            key,
-            xOffset - offset,
-            yPosition,
-            size.width,
-            size.height
-        );
-
-    }
-
-}
-
-
-/* ============================================
-   19. RUNNER POSITION
-   ============================================ */
-
-// Bottom-center anchor keeps the character aligned
-// with the ground when its image is replaced.
 
 function getRunnerPosition() {
 
-    const size = calculateImageSize("runner");
-
-    const anchorX = CONFIG.runner.x;
-
-    const anchorY =
-        GROUND_Y +
-        CONFIG.runner.yOffset -
-        runnerVelocityY * 0;
+    const size = getAssetSize(
+        "runner",
+        CONFIG.runner.maxWidth,
+        CONFIG.runner.maxHeight
+    );
 
     return {
 
-        x: anchorX -
-            size.width / 2 +
+        x: runner.x - size.width / 2 +
             CONFIG.runner.imageOffsetX,
 
-        y: runnerGroundPositionY -
-            size.height +
+        y: runner.y - size.height -
+            CONFIG.runner.yOffset +
             CONFIG.runner.imageOffsetY,
 
         width: size.width,
+
         height: size.height
 
     };
 
 }
 
-// The runner's bottom coordinate changes with jumping.
-let runnerGroundPositionY = GROUND_Y;
+
+/* ============================================
+   7. OBSTACLE POSITIONING
+   ============================================ */
+
+function getObstacleSize(type) {
+
+    const settings = type === "obstacle1"
+        ? CONFIG.obstacle1
+        : CONFIG.obstacle2;
+
+    return getAssetSize(
+        type,
+        settings.maxWidth,
+        settings.maxHeight
+    );
+
+}
+
+
+function createObstacle() {
+
+    // Alternate obstacle types for variety.
+    const type = lastObstacleType === 1
+        ? "obstacle2"
+        : "obstacle1";
+
+    lastObstacleType = type === "obstacle1" ? 1 : 2;
+
+    const size = getObstacleSize(type);
+
+    const settings = CONFIG[type];
+
+    obstacles.push({
+
+        type: type,
+
+        x: WIDTH + 40,
+
+        y: GROUND_Y - settings.groundOffset,
+
+        width: size.width,
+
+        height: size.height
+
+    });
+
+}
+
+
+function getObstaclePosition(obstacle) {
+
+    const settings = CONFIG[obstacle.type];
+
+    const size = getObstacleSize(obstacle.type);
+
+    return {
+
+        x: obstacle.x - size.width / 2 +
+            settings.imageOffsetX,
+
+        y: obstacle.y - size.height +
+            settings.imageOffsetY,
+
+        width: size.width,
+
+        height: size.height
+
+    };
+
+}
 
 
 /* ============================================
-   20. RUNNER COLLISION RECTANGLE
+   8. COLLISION HITBOXES
    ============================================ */
-
-// This exact rectangle is used for both collision
-// detection and hitbox visualization.
 
 function getRunnerHitbox() {
 
@@ -1373,76 +653,14 @@ function getRunnerHitbox() {
 
         y: position.y + paddingY,
 
-        width: Math.max(
-            1,
-            position.width - paddingX * 2
-        ),
+        width: Math.max(1, position.width - paddingX * 2),
 
-        height: Math.max(
-            1,
-            position.height - paddingY * 2
-        )
+        height: Math.max(1, position.height - paddingY * 2)
 
     };
 
 }
 
-
-/* ============================================
-   21. DRAW RUNNER
-   ============================================ */
-
-function drawRunner() {
-
-    const position = getRunnerPosition();
-
-    drawAsset(
-        "runner",
-        position.x,
-        position.y,
-        position.width,
-        position.height
-    );
-
-}
-
-
-/* ============================================
-   22. OBSTACLE POSITION
-   ============================================ */
-
-// Obstacles also use bottom-center anchors.
-
-function getObstaclePosition(obstacle) {
-
-    const key = obstacle.type;
-
-    const size = calculateImageSize(key);
-
-    const settings = CONFIG[key];
-
-    return {
-
-        x: obstacle.x -
-            size.width / 2 +
-            settings.imageOffsetX,
-
-        y: GROUND_Y +
-            settings.groundOffset -
-            size.height +
-            settings.imageOffsetY,
-
-        width: size.width,
-        height: size.height
-
-    };
-
-}
-
-
-/* ============================================
-   23. OBSTACLE COLLISION RECTANGLES
-   ============================================ */
 
 function getObstacleHitbox(obstacle) {
 
@@ -1459,95 +677,26 @@ function getObstacleHitbox(obstacle) {
 
         y: position.y + paddingY,
 
-        width: Math.max(
-            1,
-            position.width - paddingX * 2
-        ),
+        width: Math.max(1, position.width - paddingX * 2),
 
-        height: Math.max(
-            1,
-            position.height - paddingY * 2
-        )
+        height: Math.max(1, position.height - paddingY * 2)
 
     };
 
 }
 
 
-/* ============================================
-   24. DRAW OBSTACLES
-   ============================================ */
-
-function drawObstacles() {
-
-    for (const obstacle of obstacles) {
-
-        const position = getObstaclePosition(obstacle);
-
-        drawAsset(
-            obstacle.type,
-            position.x,
-            position.y,
-            position.width,
-            position.height
-        );
-
-    }
-
-}
-
-
-/* ============================================
-   25. OBSTACLE GENERATION
-   ============================================ */
-
-function randomObstacleSpacing() {
-
-    return (
-        CONFIG.gameplay.minObstacleSpacing +
-        Math.random() * (
-            CONFIG.gameplay.maxObstacleSpacing -
-            CONFIG.gameplay.minObstacleSpacing
-        )
-    );
-
-}
-
-
-function spawnObstacle() {
-
-    // Randomly select one of the two obstacle types.
-    const type = Math.random() < 0.5
-        ? "obstacle1"
-        : "obstacle2";
-
-    obstacles.push({
-
-        type: type,
-
-        // Begin just beyond the right side.
-        x: GAME_WIDTH + 70
-
-    });
-
-}
-
-
-/* ============================================
-   26. COLLISION DETECTION
-   ============================================ */
-
-function checkCollision(rectA, rectB) {
+function checkCollision(first, second) {
 
     return (
 
-        rectA.x < rectB.x + rectB.width &&
+        first.x < second.x + second.width &&
 
-        rectA.x + rectA.width > rectB.x &&
+        first.x + first.width > second.x &&
 
-        rectA.y < rectB.y + rectB.height &&
+        first.y < second.y + second.height &&
 
-        rectA.y + rectA.height > rectB.y
+        first.y + first.height > second.y
 
     );
 
@@ -1556,18 +705,13 @@ function checkCollision(rectA, rectB) {
 
 function checkAllCollisions() {
 
-    const runnerHitbox = getRunnerHitbox();
+    const runnerBox = getRunnerHitbox();
 
     for (const obstacle of obstacles) {
 
-        const obstacleHitbox = getObstacleHitbox(obstacle);
+        const obstacleBox = getObstacleHitbox(obstacle);
 
-        if (
-            checkCollision(
-                runnerHitbox,
-                obstacleHitbox
-            )
-        ) {
+        if (checkCollision(runnerBox, obstacleBox)) {
 
             endGame();
 
@@ -1581,62 +725,18 @@ function checkAllCollisions() {
 
 
 /* ============================================
-   27. HITBOX DEBUGGING
+   9. RUNNER JUMPING
    ============================================ */
 
-// Debug rectangles use the exact same rectangles
-// returned by the collision detection functions.
+function jump() {
 
-function drawHitboxes() {
+    if (gameState === "ready") {
 
-    if (!CONFIG.debug.showHitboxes) {
+        startGame();
 
         return;
 
     }
-
-    ctx.save();
-
-    ctx.lineWidth = CONFIG.debug.hitboxLineWidth;
-
-    // Runner hitbox.
-    const runnerHitbox = getRunnerHitbox();
-
-    ctx.strokeStyle = CONFIG.debug.runnerHitboxColor;
-
-    ctx.strokeRect(
-        runnerHitbox.x,
-        runnerHitbox.y,
-        runnerHitbox.width,
-        runnerHitbox.height
-    );
-
-    // Obstacle hitboxes.
-    ctx.strokeStyle = CONFIG.debug.obstacleHitboxColor;
-
-    for (const obstacle of obstacles) {
-
-        const obstacleHitbox = getObstacleHitbox(obstacle);
-
-        ctx.strokeRect(
-            obstacleHitbox.x,
-            obstacleHitbox.y,
-            obstacleHitbox.width,
-            obstacleHitbox.height
-        );
-
-    }
-
-    ctx.restore();
-
-}
-
-
-/* ============================================
-   28. JUMPING
-   ============================================ */
-
-function jump() {
 
     if (gameState !== "playing") {
 
@@ -1644,224 +744,142 @@ function jump() {
 
     }
 
-    // Prevent double jumping.
-    if (!runnerOnGround) {
+    if (!runner.grounded) {
 
         return;
 
     }
 
-    runnerVelocityY = CONFIG.runner.jumpStrength;
+    runner.velocityY = -CONFIG.runner.jumpStrength;
 
-    runnerOnGround = false;
-
-}
-
-
-function handleJumpInput(event) {
-
-    if (
-        event.type === "keydown" &&
-        (
-            event.code === "Space" ||
-            event.code === "ArrowUp"
-        )
-    ) {
-
-        event.preventDefault();
-
-        if (!event.repeat) {
-
-            if (gameState === "ready") {
-
-                startGame();
-
-            } else {
-
-                jump();
-
-            }
-
-        }
-
-    }
+    runner.grounded = false;
 
 }
 
-
-/* ============================================
-   29. RUNNER PHYSICS
-   ============================================ */
 
 function updateRunner(deltaTime) {
 
-    if (runnerOnGround) {
+    if (runner.grounded) {
 
-        runnerGroundPositionY =
-            GROUND_Y + CONFIG.runner.yOffset;
+        runner.animationTime += deltaTime;
 
-        runnerVelocityY = 0;
+    }
 
-        runnerAnimationTime += deltaTime;
+    runner.velocityY += CONFIG.runner.gravity * deltaTime;
+
+    runner.y += runner.velocityY * deltaTime;
+
+    const groundPosition = GROUND_Y - CONFIG.runner.yOffset;
+
+    if (runner.y >= groundPosition) {
+
+        runner.y = groundPosition;
+
+        runner.velocityY = 0;
+
+        runner.grounded = true;
+
+    }
+
+}
+
+
+/* ============================================
+   10. INPUT CONTROLS
+   ============================================ */
+
+document.addEventListener("keydown", function (event) {
+
+    if (
+        event.code === "Space" ||
+        event.code === "ArrowUp"
+    ) {
+
+        if (event.repeat) {
+
+            return;
+
+        }
+
+        jump();
+
+    }
+
+});
+
+
+canvas.addEventListener("pointerdown", function (event) {
+
+    event.preventDefault();
+
+    jump();
+
+});
+
+
+startButton.addEventListener("click", function () {
+
+    if (gameState === "playing") {
 
         return;
 
     }
 
-    // Apply gravity.
-    runnerVelocityY += CONFIG.runner.gravity * deltaTime;
+    startGame();
 
-    // Update vertical position.
-    runnerGroundPositionY += runnerVelocityY * deltaTime;
-
-    // Prevent falling below the ground.
-    const groundPosition =
-        GROUND_Y + CONFIG.runner.yOffset;
-
-    if (runnerGroundPositionY >= groundPosition) {
-
-        runnerGroundPositionY = groundPosition;
-
-        runnerVelocityY = 0;
-
-        runnerOnGround = true;
-
-    }
-
-}
+});
 
 
 /* ============================================
-   30. OBSTACLE MOVEMENT
+   11. GAME START AND RESTART
    ============================================ */
 
-function updateObstacles(deltaTime) {
+const startButtonText = startButton.dataset.startText || "Start Game";
 
-    for (const obstacle of obstacles) {
+const restartButtonText = startButton.dataset.restartText || "Restart Game";
 
-        obstacle.x -= speed * deltaTime;
-
-    }
-
-    // Remove obstacles that have left the screen.
-    obstacles = obstacles.filter(obstacle => {
-
-        const size = calculateImageSize(obstacle.type);
-
-        return obstacle.x + size.width > -50;
-
-    });
-
-    // Measure spacing in world distance rather than
-    // relying on frame counts or fixed time intervals.
-
-    spawnDistanceRemaining -= speed * deltaTime;
-
-    if (spawnDistanceRemaining <= 0) {
-
-        spawnObstacle();
-
-        spawnDistanceRemaining = randomObstacleSpacing();
-
-    }
-
-}
-
-
-/* ============================================
-   31. BACKGROUND AND DOODAD MOVEMENT
-   ============================================ */
-
-function updateScenery(deltaTime) {
-
-    backgroundOffset +=
-        CONFIG.background.scrollSpeed * deltaTime;
-
-    doodadOffsets.doodad1 +=
-        CONFIG.doodad1.scrollSpeed * deltaTime;
-
-    doodadOffsets.doodad2 +=
-        CONFIG.doodad2.scrollSpeed * deltaTime;
-
-}
-
-
-/* ============================================
-   32. DIFFICULTY
-   ============================================ */
-
-function updateDifficulty(deltaTime) {
-
-    speed +=
-        CONFIG.gameplay.difficultyIncrease * deltaTime;
-
-    speed = Math.min(
-        speed,
-        CONFIG.gameplay.maxSpeed
-    );
-
-}
-
-
-/* ============================================
-   33. SCORING
-   ============================================ */
-
-function updateScore(deltaTime) {
-
-    // Score retains decimal precision internally.
-    score += speed * deltaTime / 10;
-
-    if (score > highScore) {
-
-        highScore = score;
-
-    }
-
-    updateScoreDisplay();
-
-}
-
-
-/* ============================================
-   34. RESET GAME
-   ============================================ */
 
 function resetGame() {
 
-    score = 0;
+    currentScore = 0;
 
-    speed = CONFIG.gameplay.startingSpeed;
-
-    elapsedTime = 0;
+    gameSpeed = CONFIG.gameplay.startingSpeed;
 
     obstacles = [];
 
-    runnerVelocityY = 0;
+    obstacleTimer = 0;
 
-    runnerOnGround = true;
+    nextObstacleDistance = randomNumber(
+        CONFIG.gameplay.minObstacleSpacing,
+        CONFIG.gameplay.maxObstacleSpacing
+    );
 
-    runnerGroundPositionY =
-        GROUND_Y + CONFIG.runner.yOffset;
+    lastObstacleType = 0;
 
-    runnerAnimationTime = 0;
+    elapsedTime = 0;
 
-    spawnDistanceRemaining = 450;
+    runner.x = CONFIG.runner.x;
 
-    backgroundOffset = 0;
+    runner.y = GROUND_Y - CONFIG.runner.yOffset;
 
-    doodadOffsets.doodad1 = 0;
+    runner.velocityY = 0;
 
-    doodadOffsets.doodad2 = 0;
+    runner.grounded = true;
+
+    runner.animationTime = 0;
+
+    backgroundPosition = 0;
+
+    doodad1Position = 0;
+
+    doodad2Position = 0;
+
+    updateRunnerDimensions();
 
     updateScoreDisplay();
 
 }
 
-
-/* ============================================
-   35. START GAME
-   ============================================ */
 
 function startGame() {
 
@@ -1877,14 +895,23 @@ function startGame() {
 
     gameOverlay.style.display = "none";
 
-    startButton.textContent =
-        startButton.dataset.restartText || "Restart Game";
+    startButton.textContent = restartButtonText;
+
+    assetStatus.textContent = "Run, little hamster!";
+
+    previousTime = 0;
+
+    if (animationFrameId === null) {
+
+        animationFrameId = requestAnimationFrame(gameLoop);
+
+    }
 
 }
 
 
 /* ============================================
-   36. GAME OVER
+   12. GAME OVER
    ============================================ */
 
 function endGame() {
@@ -1897,70 +924,1159 @@ function endGame() {
 
     gameState = "gameover";
 
-    // Save the final high score.
-    saveHighScore();
+    if (currentScore > highScore) {
+
+        highScore = Math.floor(currentScore);
+
+        saveHighScore();
+
+    }
 
     updateScoreDisplay();
 
     overlayTitle.textContent = "Game Over!";
 
     overlayMessage.textContent =
-        "Your final score: " +
-        Math.floor(score) +
-        ". Can you help the hamster run even farther?";
+        "Your hamster scored " +
+        Math.floor(currentScore) +
+        " points! Can you beat your high score?";
+
+    startButton.textContent = restartButtonText;
 
     gameOverlay.style.display = "flex";
 
-    startButton.textContent =
-        startButton.dataset.restartText || "Restart Game";
+    assetStatus.textContent = "Game over! Try again!";
 
 }
 
 
 /* ============================================
-   37. RESTART BUTTON
+   13. RANDOM NUMBER HELPER
    ============================================ */
 
-startButton.addEventListener("click", function () {
+function randomNumber(min, max) {
 
-    startGame();
+    return Math.random() * (max - min) + min;
 
-});
+}
 
 
 /* ============================================
-   38. KEYBOARD CONTROLS
+   14. BACKGROUND RENDERING
    ============================================ */
 
-window.addEventListener("keydown", handleJumpInput);
+function drawBackground() {
 
+    const asset = assetImages.background;
 
-/* ============================================
-   39. MOUSE AND TOUCH CONTROLS
-   ============================================ */
+    if (asset && asset.loaded) {
 
-// Pointer events support mouse, touchscreen, and
-// other pointing devices.
+        const image = asset.image;
 
-canvas.addEventListener("pointerdown", function (event) {
+        const scale = Math.max(
+            WIDTH / image.width,
+            HEIGHT / image.height
+        ) * CONFIG.background.scale;
 
-    event.preventDefault();
+        const imageWidth = image.width * scale;
 
-    if (gameState === "ready") {
+        const imageHeight = image.height * scale;
 
-        startGame();
+        let offsetY;
+
+        if (CONFIG.background.alignment === "top") {
+
+            offsetY = 0;
+
+        } else if (CONFIG.background.alignment === "bottom") {
+
+            offsetY = HEIGHT - imageHeight;
+
+        } else {
+
+            offsetY = (HEIGHT - imageHeight) / 2;
+
+        }
+
+        offsetY += CONFIG.background.offsetY;
+
+        const tileWidth = Math.max(1, imageWidth);
+
+        const position = backgroundPosition % tileWidth;
+
+        let startX = -position + CONFIG.background.offsetX;
+
+        while (startX > 0) {
+
+            startX -= tileWidth;
+
+        }
+
+        while (startX < WIDTH) {
+
+            ctx.drawImage(
+                image,
+                startX,
+                offsetY,
+                imageWidth,
+                imageHeight
+            );
+
+            startX += tileWidth;
+
+        }
 
     } else {
 
-        jump();
+        drawFallbackBackground();
 
     }
 
-});
+}
+
+
+function drawFallbackBackground() {
+
+    ctx.fillStyle = CONFIG.background.fallbackColor;
+
+    ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+    // Walls.
+    ctx.fillStyle = "#f5d9ce";
+
+    ctx.fillRect(0, 0, WIDTH, 320);
+
+    // Wall panels.
+    ctx.fillStyle = "#fff0e8";
+
+    for (let x = 0; x < WIDTH; x += 160) {
+
+        ctx.fillRect(x + 10, 20, 135, 200);
+
+    }
+
+    // Window.
+    ctx.fillStyle = "#b9dce8";
+
+    ctx.fillRect(700, 55, 170, 135);
+
+    ctx.strokeStyle = "#ffffff";
+
+    ctx.lineWidth = 8;
+
+    ctx.strokeRect(700, 55, 170, 135);
+
+    ctx.beginPath();
+
+    ctx.moveTo(785, 55);
+    ctx.lineTo(785, 190);
+
+    ctx.moveTo(700, 122);
+    ctx.lineTo(870, 122);
+
+    ctx.stroke();
+
+    // Ground.
+    ctx.fillStyle = "#d5a77e";
+
+    ctx.fillRect(0, 320, WIDTH, 130);
+
+    ctx.fillStyle = "#b9825d";
+
+    ctx.fillRect(0, 320, WIDTH, 8);
+
+    // Floorboards.
+    ctx.strokeStyle = "#bd8d68";
+
+    ctx.lineWidth = 2;
+
+    for (let x = -40; x < WIDTH; x += 120) {
+
+        ctx.beginPath();
+
+        ctx.moveTo(x, 330);
+        ctx.lineTo(x + 70, 450);
+
+        ctx.stroke();
+
+    }
+
+}
 
 
 /* ============================================
-   40. MAIN GAME UPDATE
+   15. FALLBACK DRAWING HELPERS
+   ============================================ */
+
+function drawRoundedRectangle(x, y, width, height, radius, color) {
+
+    ctx.fillStyle = color;
+
+    ctx.beginPath();
+
+    ctx.roundRect(
+        x,
+        y,
+        width,
+        height,
+        radius
+    );
+
+    ctx.fill();
+
+}
+
+
+function drawEye(x, y, radius) {
+
+    ctx.fillStyle = "#ffffff";
+
+    ctx.beginPath();
+
+    ctx.arc(x, y, radius, 0, Math.PI * 2);
+
+    ctx.fill();
+
+    ctx.fillStyle = "#45312c";
+
+    ctx.beginPath();
+
+    ctx.arc(x, y, radius * 0.55, 0, Math.PI * 2);
+
+    ctx.fill();
+
+}
+
+
+/* ============================================
+   16. RUNNER FALLBACK GRAPHIC
+   ============================================ */
+
+function drawRunnerGraphic(x, y, width, height) {
+
+    ctx.save();
+
+    ctx.translate(x, y);
+
+    const animation = runner.grounded
+        ? Math.sin(runner.animationTime * 12) * 3
+        : 0;
+
+    // Ears.
+    ctx.fillStyle = "#d9a17f";
+
+    ctx.beginPath();
+
+    ctx.ellipse(
+        width * 0.35,
+        height * 0.17,
+        width * 0.13,
+        height * 0.22,
+        -0.4,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.ellipse(
+        width * 0.68,
+        height * 0.16,
+        width * 0.13,
+        height * 0.22,
+        0.4,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+
+    // Inner ears.
+    ctx.fillStyle = "#f3b3b9";
+
+    ctx.beginPath();
+
+    ctx.ellipse(
+        width * 0.35,
+        height * 0.17,
+        width * 0.065,
+        height * 0.13,
+        -0.4,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.ellipse(
+        width * 0.68,
+        height * 0.16,
+        width * 0.065,
+        height * 0.13,
+        0.4,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+
+    // Body.
+    ctx.fillStyle = "#d9a17f";
+
+    ctx.beginPath();
+
+    ctx.ellipse(
+        width * 0.48,
+        height * 0.62,
+        width * 0.36,
+        height * 0.30,
+        0,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+
+    // Belly.
+    ctx.fillStyle = "#fff0df";
+
+    ctx.beginPath();
+
+    ctx.ellipse(
+        width * 0.52,
+        height * 0.69,
+        width * 0.21,
+        height * 0.19,
+        0,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+
+    // Head.
+    ctx.fillStyle = "#e7b28e";
+
+    ctx.beginPath();
+
+    ctx.arc(
+        width * 0.53,
+        height * 0.34,
+        width * 0.29,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+
+    // Cheeks.
+    ctx.fillStyle = "#f3b3b9";
+
+    ctx.beginPath();
+
+    ctx.arc(width * 0.35, height * 0.43, 5, 0, Math.PI * 2);
+
+    ctx.arc(width * 0.69, height * 0.43, 5, 0, Math.PI * 2);
+
+    ctx.fill();
+
+    // Eyes.
+    drawEye(width * 0.43, height * 0.34, 3.5);
+
+    drawEye(width * 0.65, height * 0.34, 3.5);
+
+    // Nose.
+    ctx.fillStyle = "#d86f85";
+
+    ctx.beginPath();
+
+    ctx.arc(width * 0.55, height * 0.43, 3, 0, Math.PI * 2);
+
+    ctx.fill();
+
+    // Smile.
+    ctx.strokeStyle = "#805548";
+
+    ctx.lineWidth = 1.5;
+
+    ctx.beginPath();
+
+    ctx.arc(
+        width * 0.55,
+        height * 0.45,
+        6,
+        0.2,
+        Math.PI - 0.2
+    );
+
+    ctx.stroke();
+
+    // Feet.
+    ctx.fillStyle = "#a87559";
+
+    ctx.beginPath();
+
+    ctx.ellipse(
+        width * 0.32,
+        height * 0.91 + animation,
+        9,
+        4,
+        0,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.ellipse(
+        width * 0.68,
+        height * 0.91 - animation,
+        9,
+        4,
+        0,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+
+    // Tiny paws.
+    ctx.fillStyle = "#e8b18e";
+
+    ctx.beginPath();
+
+    ctx.arc(width * 0.79, height * 0.61, 5, 0, Math.PI * 2);
+
+    ctx.fill();
+
+    ctx.restore();
+
+}
+
+
+/* ============================================
+   17. OBSTACLE 1 FALLBACK GRAPHIC
+   ============================================ */
+
+function drawObstacle1Graphic(x, y, width, height) {
+
+    ctx.save();
+
+    ctx.translate(x, y);
+
+    // Tail.
+    ctx.strokeStyle = "#d9a17f";
+
+    ctx.lineWidth = 5;
+
+    ctx.beginPath();
+
+    ctx.moveTo(width * 0.2, height * 0.68);
+
+    ctx.quadraticCurveTo(
+        -width * 0.1,
+        height * 0.45,
+        width * 0.08,
+        height * 0.35
+    );
+
+    ctx.stroke();
+
+    // Ears.
+    ctx.fillStyle = "#d88e7f";
+
+    ctx.beginPath();
+
+    ctx.moveTo(width * 0.25, height * 0.35);
+
+    ctx.lineTo(width * 0.22, height * 0.03);
+
+    ctx.lineTo(width * 0.46, height * 0.25);
+
+    ctx.closePath();
+
+    ctx.fill();
+
+    ctx.beginPath();
+
+    ctx.moveTo(width * 0.58, height * 0.25);
+
+    ctx.lineTo(width * 0.82, height * 0.03);
+
+    ctx.lineTo(width * 0.83, height * 0.36);
+
+    ctx.closePath();
+
+    ctx.fill();
+
+    // Body.
+    ctx.fillStyle = "#e2a18a";
+
+    ctx.beginPath();
+
+    ctx.ellipse(
+        width * 0.5,
+        height * 0.68,
+        width * 0.43,
+        height * 0.31,
+        0,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+
+    // Head.
+    ctx.beginPath();
+
+    ctx.arc(
+        width * 0.52,
+        height * 0.40,
+        width * 0.34,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+
+    // Face.
+    drawEye(width * 0.39, height * 0.38, 3);
+
+    drawEye(width * 0.64, height * 0.38, 3);
+
+    ctx.fillStyle = "#a75d54";
+
+    ctx.beginPath();
+
+    ctx.moveTo(width * 0.50, height * 0.48);
+
+    ctx.lineTo(width * 0.56, height * 0.48);
+
+    ctx.lineTo(width * 0.53, height * 0.53);
+
+    ctx.closePath();
+
+    ctx.fill();
+
+    // Whiskers.
+    ctx.strokeStyle = "#754e45";
+
+    ctx.lineWidth = 1;
+
+    ctx.beginPath();
+
+    ctx.moveTo(width * 0.30, height * 0.50);
+    ctx.lineTo(width * 0.05, height * 0.46);
+
+    ctx.moveTo(width * 0.30, height * 0.55);
+    ctx.lineTo(width * 0.05, height * 0.60);
+
+    ctx.moveTo(width * 0.70, height * 0.50);
+    ctx.lineTo(width * 0.95, height * 0.46);
+
+    ctx.moveTo(width * 0.70, height * 0.55);
+    ctx.lineTo(width * 0.95, height * 0.60);
+
+    ctx.stroke();
+
+    ctx.restore();
+
+}
+
+
+/* ============================================
+   18. OBSTACLE 2 FALLBACK GRAPHIC
+   ============================================ */
+
+function drawObstacle2Graphic(x, y, width, height) {
+
+    ctx.save();
+
+    ctx.translate(x, y);
+
+    // Ears.
+    ctx.fillStyle = "#a87962";
+
+    ctx.beginPath();
+
+    ctx.arc(width * 0.23, height * 0.22, 12, 0, Math.PI * 2);
+
+    ctx.arc(width * 0.75, height * 0.22, 12, 0, Math.PI * 2);
+
+    ctx.fill();
+
+    // Body.
+    ctx.fillStyle = "#c79b78";
+
+    ctx.beginPath();
+
+    ctx.ellipse(
+        width * 0.5,
+        height * 0.68,
+        width * 0.44,
+        height * 0.30,
+        0,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+
+    // Head.
+    ctx.fillStyle = "#d7ad8c";
+
+    ctx.beginPath();
+
+    ctx.arc(
+        width * 0.50,
+        height * 0.38,
+        width * 0.35,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+
+    // Muzzle.
+    ctx.fillStyle = "#fff0df";
+
+    ctx.beginPath();
+
+    ctx.ellipse(
+        width * 0.50,
+        height * 0.50,
+        width * 0.22,
+        height * 0.14,
+        0,
+        0,
+        Math.PI * 2
+    );
+
+    ctx.fill();
+
+    // Eyes.
+    drawEye(width * 0.37, height * 0.35, 3.5);
+
+    drawEye(width * 0.63, height * 0.35, 3.5);
+
+    // Nose.
+    ctx.fillStyle = "#5b4036";
+
+    ctx.beginPath();
+
+    ctx.arc(width * 0.50, height * 0.47, 4, 0, Math.PI * 2);
+
+    ctx.fill();
+
+    // Mouth.
+    ctx.strokeStyle = "#754e45";
+
+    ctx.lineWidth = 1.5;
+
+    ctx.beginPath();
+
+    ctx.moveTo(width * 0.50, height * 0.51);
+
+    ctx.lineTo(width * 0.50, height * 0.56);
+
+    ctx.moveTo(width * 0.50, height * 0.56);
+
+    ctx.quadraticCurveTo(
+        width * 0.40,
+        height * 0.61,
+        width * 0.36,
+        height * 0.55
+    );
+
+    ctx.moveTo(width * 0.50, height * 0.56);
+
+    ctx.quadraticCurveTo(
+        width * 0.60,
+        height * 0.61,
+        width * 0.64,
+        height * 0.55
+    );
+
+    ctx.stroke();
+
+    // Collar.
+    ctx.fillStyle = "#e879a9";
+
+    ctx.fillRect(
+        width * 0.25,
+        height * 0.67,
+        width * 0.50,
+        7
+    );
+
+    // Feet.
+    ctx.fillStyle = "#8b604c";
+
+    ctx.beginPath();
+
+    ctx.ellipse(width * 0.25, height * 0.92, 10, 4, 0, 0, Math.PI * 2);
+
+    ctx.ellipse(width * 0.75, height * 0.92, 10, 4, 0, 0, Math.PI * 2);
+
+    ctx.fill();
+
+    ctx.restore();
+
+}
+
+
+/* ============================================
+   19. DOODAD 1 FALLBACK GRAPHIC
+   ============================================ */
+
+function drawDoodad1Graphic(x, y, width, height) {
+
+    ctx.save();
+
+    ctx.translate(x, y);
+
+    // Sofa back.
+    drawRoundedRectangle(
+        0,
+        height * 0.20,
+        width,
+        height * 0.50,
+        12,
+        "#d889a6"
+    );
+
+    // Sofa seat.
+    drawRoundedRectangle(
+        width * 0.05,
+        height * 0.55,
+        width * 0.90,
+        height * 0.25,
+        10,
+        "#efb4c7"
+    );
+
+    // Cushions.
+    drawRoundedRectangle(
+        width * 0.12,
+        height * 0.27,
+        width * 0.34,
+        height * 0.32,
+        8,
+        "#f8dce6"
+    );
+
+    drawRoundedRectangle(
+        width * 0.54,
+        height * 0.27,
+        width * 0.34,
+        height * 0.32,
+        8,
+        "#f8dce6"
+    );
+
+    // Sofa legs.
+    ctx.fillStyle = "#986b50";
+
+    ctx.fillRect(width * 0.12, height * 0.80, 10, height * 0.17);
+
+    ctx.fillRect(width * 0.80, height * 0.80, 10, height * 0.17);
+
+    ctx.restore();
+
+}
+
+
+/* ============================================
+   20. DOODAD 2 FALLBACK GRAPHIC
+   ============================================ */
+
+function drawDoodad2Graphic(x, y, width, height) {
+
+    ctx.save();
+
+    ctx.translate(x, y);
+
+    // Tabletop.
+    drawRoundedRectangle(
+        0,
+        height * 0.20,
+        width,
+        height * 0.16,
+        5,
+        "#bd8a65"
+    );
+
+    // Table legs.
+    ctx.fillStyle = "#986b50";
+
+    ctx.fillRect(width * 0.13, height * 0.34, 7, height * 0.58);
+
+    ctx.fillRect(width * 0.80, height * 0.34, 7, height * 0.58);
+
+    // Decorative lamp base.
+    ctx.fillStyle = "#ffffff";
+
+    ctx.beginPath();
+
+    ctx.arc(width * 0.52, height * 0.19, 8, 0, Math.PI * 2);
+
+    ctx.fill();
+
+    // Lamp shade.
+    ctx.fillStyle = "#e879a9";
+
+    ctx.beginPath();
+
+    ctx.moveTo(width * 0.34, height * 0.15);
+
+    ctx.lineTo(width * 0.42, 0);
+
+    ctx.lineTo(width * 0.64, 0);
+
+    ctx.lineTo(width * 0.72, height * 0.15);
+
+    ctx.closePath();
+
+    ctx.fill();
+
+    ctx.restore();
+
+}
+
+
+/* ============================================
+   21. IMAGE AND FALLBACK RENDERING
+   ============================================ */
+
+function drawAsset(key, position, fallbackFunction) {
+
+    const asset = assetImages[key];
+
+    ctx.save();
+
+    if (asset && asset.loaded) {
+
+        ctx.drawImage(
+            asset.image,
+            position.x,
+            position.y,
+            position.width,
+            position.height
+        );
+
+    } else {
+
+        fallbackFunction(
+            position.x,
+            position.y,
+            position.width,
+            position.height
+        );
+
+    }
+
+    ctx.restore();
+
+}
+
+
+function drawRunner() {
+
+    const position = getRunnerPosition();
+
+    drawAsset(
+        "runner",
+        position,
+        drawRunnerGraphic
+    );
+
+}
+
+
+function drawObstacles() {
+
+    obstacles.forEach(function (obstacle) {
+
+        const position = getObstaclePosition(obstacle);
+
+        const fallbackFunction =
+            obstacle.type === "obstacle1"
+                ? drawObstacle1Graphic
+                : drawObstacle2Graphic;
+
+        drawAsset(
+            obstacle.type,
+            position,
+            fallbackFunction
+        );
+
+    });
+
+}
+
+
+/* ============================================
+   22. DOODAD RENDERING
+   ============================================ */
+
+function drawDoodad(key, settings, position, fallbackFunction) {
+
+    const size = getAssetSize(
+        key,
+        settings.maxWidth,
+        settings.maxHeight
+    );
+
+    const asset = assetImages[key];
+
+    const imageOffsetX = settings.imageOffsetX;
+    const imageOffsetY = settings.imageOffsetY;
+
+    const startX = settings.x + position + imageOffsetX;
+
+    const startY = settings.y + imageOffsetY;
+
+    const drawOne = function (x) {
+
+        const itemPosition = {
+
+            x: x,
+
+            y: startY,
+
+            width: size.width,
+
+            height: size.height
+
+        };
+
+        drawAsset(
+            key,
+            itemPosition,
+            fallbackFunction
+        );
+
+    };
+
+    if (!settings.repeat) {
+
+        drawOne(startX);
+
+        return;
+
+    }
+
+    const step = size.width + settings.spacing;
+
+    if (step <= 0) {
+
+        drawOne(startX);
+
+        return;
+
+    }
+
+    let firstX = startX % step;
+
+    if (firstX > 0) {
+
+        firstX -= step;
+
+    }
+
+    while (firstX > 0) {
+
+        firstX -= step;
+
+    }
+
+    for (
+        let x = firstX;
+        x < WIDTH;
+        x += step
+    ) {
+
+        drawOne(x);
+
+    }
+
+}
+
+
+function drawDoodads() {
+
+    drawDoodad(
+        "doodad1",
+        CONFIG.doodad1,
+        doodad1Position,
+        drawDoodad1Graphic
+    );
+
+    drawDoodad(
+        "doodad2",
+        CONFIG.doodad2,
+        doodad2Position,
+        drawDoodad2Graphic
+    );
+
+}
+
+
+/* ============================================
+   23. DEBUG HITBOX VISUALIZATION
+   ============================================ */
+
+function drawHitboxes() {
+
+    if (!CONFIG.debug.showHitboxes) {
+
+        return;
+
+    }
+
+    ctx.save();
+
+    ctx.lineWidth = CONFIG.debug.hitboxLineWidth;
+
+    // Runner collision rectangle.
+    const runnerBox = getRunnerHitbox();
+
+    ctx.strokeStyle = CONFIG.debug.runnerHitboxColor;
+
+    ctx.strokeRect(
+        runnerBox.x,
+        runnerBox.y,
+        runnerBox.width,
+        runnerBox.height
+    );
+
+    // Obstacle collision rectangles.
+    ctx.strokeStyle = CONFIG.debug.obstacleHitboxColor;
+
+    obstacles.forEach(function (obstacle) {
+
+        const obstacleBox = getObstacleHitbox(obstacle);
+
+        ctx.strokeRect(
+            obstacleBox.x,
+            obstacleBox.y,
+            obstacleBox.width,
+            obstacleBox.height
+        );
+
+    });
+
+    ctx.restore();
+
+}
+
+
+/* ============================================
+   24. GAME RENDERING
+   ============================================ */
+
+function renderGame() {
+
+    ctx.clearRect(0, 0, WIDTH, HEIGHT);
+
+    // Draw background first.
+    drawBackground();
+
+    // Draw decorative layers.
+    drawDoodads();
+
+    // Draw obstacles.
+    drawObstacles();
+
+    // Draw runner.
+    drawRunner();
+
+    // Draw ground line.
+    ctx.fillStyle = "#b9825d";
+
+    ctx.fillRect(
+        0,
+        GROUND_Y,
+        WIDTH,
+        6
+    );
+
+    // Draw collision outlines last.
+    drawHitboxes();
+
+}
+
+
+/* ============================================
+   25. OBSTACLE MOVEMENT
+   ============================================ */
+
+function updateObstacles(deltaTime) {
+
+    obstacles.forEach(function (obstacle) {
+
+        obstacle.x -= gameSpeed * deltaTime;
+
+    });
+
+    obstacles = obstacles.filter(function (obstacle) {
+
+        return obstacle.x > -150;
+
+    });
+
+    obstacleTimer += gameSpeed * deltaTime;
+
+    if (obstacleTimer >= nextObstacleDistance) {
+
+        createObstacle();
+
+        obstacleTimer = 0;
+
+        nextObstacleDistance = randomNumber(
+            CONFIG.gameplay.minObstacleSpacing,
+            CONFIG.gameplay.maxObstacleSpacing
+        );
+
+    }
+
+}
+
+
+/* ============================================
+   26. BACKGROUND AND DOODAD MOVEMENT
+   ============================================ */
+
+function updateScenery(deltaTime) {
+
+    backgroundPosition +=
+        CONFIG.background.scrollSpeed * deltaTime;
+
+    doodad1Position -=
+        CONFIG.doodad1.scrollSpeed * deltaTime;
+
+    doodad2Position -=
+        CONFIG.doodad2.scrollSpeed * deltaTime;
+
+}
+
+
+/* ============================================
+   27. SCORE AND DIFFICULTY
+   ============================================ */
+
+function updateScore(deltaTime) {
+
+    currentScore += deltaTime * 10;
+
+    gameSpeed = Math.min(
+        CONFIG.gameplay.maxSpeed,
+
+        CONFIG.gameplay.startingSpeed +
+        currentScore * CONFIG.gameplay.difficultyIncrease / 100
+    );
+
+    updateScoreDisplay();
+
+}
+
+
+/* ============================================
+   28. MAIN GAME UPDATE
    ============================================ */
 
 function updateGame(deltaTime) {
@@ -1975,8 +2091,6 @@ function updateGame(deltaTime) {
 
     updateRunner(deltaTime);
 
-    updateDifficulty(deltaTime);
-
     updateObstacles(deltaTime);
 
     updateScenery(deltaTime);
@@ -1989,99 +2103,41 @@ function updateGame(deltaTime) {
 
 
 /* ============================================
-   41. MAIN GAME RENDERING
+   29. MAIN ANIMATION LOOP
    ============================================ */
-
-function renderGame() {
-
-    ctx.clearRect(
-        0,
-        0,
-        GAME_WIDTH,
-        GAME_HEIGHT
-    );
-
-    // Layer 1: House interior.
-    drawBackground();
-
-    // Layer 2: Sofa and furniture.
-    drawDoodad("doodad1");
-
-    drawDoodad("doodad2");
-
-    // Layer 3: Obstacles.
-    drawObstacles();
-
-    // Layer 4: Main character.
-    drawRunner();
-
-    // Layer 5: Optional collision debugging.
-    drawHitboxes();
-
-}
-
-
-/* ============================================
-   42. MAIN ANIMATION LOOP
-   ============================================ */
-
-// Only one requestAnimationFrame loop is created.
-// Delta time keeps movement consistent across devices.
 
 function gameLoop(timestamp) {
 
-    if (!lastFrameTime) {
+    animationFrameId = null;
 
-        lastFrameTime = timestamp;
+    if (gameState !== "playing") {
+
+        renderGame();
+
+        return;
 
     }
 
-    let deltaTime = (timestamp - lastFrameTime) / 1000;
+    if (previousTime === 0) {
 
-    lastFrameTime = timestamp;
+        previousTime = timestamp;
 
-    // Prevent large jumps after switching browser tabs.
-    deltaTime = Math.min(deltaTime, 0.05);
+    }
+
+    // Delta time in seconds.
+    // Limit large time gaps after browser tab inactivity.
+    const deltaTime = Math.min(
+        (timestamp - previousTime) / 1000,
+        0.033
+    );
+
+    previousTime = timestamp;
 
     updateGame(deltaTime);
 
     renderGame();
 
-    animationFrameId = requestAnimationFrame(gameLoop);
-
-}
-
-
-/* ============================================
-   43. INITIALIZE GAME
-   ============================================ */
-
-function initializeGame() {
-
-    // Ensure the logical Canvas resolution is correct.
-    canvas.width = GAME_WIDTH;
-    canvas.height = GAME_HEIGHT;
-
-    runnerGroundPositionY =
-        GROUND_Y + CONFIG.runner.yOffset;
-
-    // Set initial button label from HTML.
-    startButton.textContent =
-        startButton.dataset.startText || "Start Game";
-
-    // Show the original HTML welcome overlay.
-    gameOverlay.style.display = "flex";
-
-    updateScoreDisplay();
-
-    // Begin loading optional PNG assets.
-    loadAssets();
-
-    // Render the initial scene.
-    renderGame();
-
-    // Start exactly one animation loop.
-    if (animationFrameId === null) {
+    if (gameState === "playing") {
 
         animationFrameId = requestAnimationFrame(gameLoop);
 
@@ -2090,5 +2146,37 @@ function initializeGame() {
 }
 
 
-// Start the game engine.
+/* ============================================
+   30. INITIALIZATION
+   ============================================ */
+
+function initializeGame() {
+
+    loadHighScore();
+
+    loadAssets();
+
+    updateRunnerDimensions();
+
+    gameState = "ready";
+
+    overlayTitle.textContent = "Ready to Run?";
+
+    overlayMessage.textContent =
+        "Help your hamster escape the cats and dogs! How far can you run?";
+
+    startButton.textContent = startButtonText;
+
+    gameOverlay.style.display = "flex";
+
+    assetStatus.textContent = "Preparing your game...";
+
+    renderGame();
+
+}
+
+
+// Start the game setup.
 initializeGame();
+
+

@@ -1,24 +1,21 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-
-    <!-- CUSTOMIZATION AND ADJUSTMENT: Change the browser tab title here. -->
-    <title>Run Hamster Run - Endless Runner Game</title>
 
     <!-- Responsive viewport settings -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- CUSTOMIZATION AND ADJUSTMENT: Change the game description here. -->
-    <meta name="description" content="Help a little hamster escape chasing cats and dogs in Run Hamster Run, a fun endless runner game!">
+    <!-- CUSTOMIZATION AND ADJUSTMENT: Change the browser tab title here. -->
+    <title>Run Hamster Run - Endless Runner Game</title>
 
-    <!-- Open Graph Metadata -->
     <!-- CUSTOMIZATION AND ADJUSTMENT: Change the Open Graph title here. -->
     <meta property="og:title" content="Run Hamster Run - Endless Runner Game">
 
     <!-- CUSTOMIZATION AND ADJUSTMENT: Change the Open Graph description here. -->
-    <meta property="og:description" content="Help a brave little hamster escape cats and dogs in this adorable endless runner game!">
+    <meta property="og:description" content="Help a brave little hamster escape from playful cats and dogs in this exciting endless runner game!">
 
     <!-- CUSTOMIZATION AND ADJUSTMENT: Replace this placeholder with your public game URL. -->
     <meta property="og:url" content="https://muuchan-x.github.io/endless-runner-game/">
@@ -28,56 +25,68 @@
 
     <meta property="og:type" content="website">
 
-    <!-- External CSS file -->
+    <!-- Link to the external CSS file -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Main Game Container -->
     <main class="game-container">
 
-        <!-- Game Header -->
-        <header class="game-header">
+        <!-- GAME HEADER -->
 
-            <!-- CUSTOMIZATION AND ADJUSTMENT: Change the main displayed game title here. -->
-            <h1 id="gameTitle">🐹 Run Hamster Run!</h1>
+        <!-- CUSTOMIZATION AND ADJUSTMENT: Change the main displayed game title here. -->
+        <h1 id="gameTitle">🐹 Run Hamster Run!</h1>
 
-            <!-- CUSTOMIZATION AND ADJUSTMENT: Change the game description here. -->
-            <p id="gameDescription">
-                Help our little hamster escape from playful cats and dogs!
-                Run through a cozy house, dodge furniture, and survive as long as possible!
-            </p>
+        <!-- CUSTOMIZATION AND ADJUSTMENT: Change the game description here. -->
+        <p id="gameDescription">
+            Oh no! Our little hamster has escaped its cage!
+            Help it run through the house and escape from playful
+            cats and dogs. Jump over obstacles and see how far
+            your tiny furry friend can go!
+        </p>
 
-        </header>
 
-        <!-- Game Score Section -->
+        <!-- SCORE DISPLAY -->
+
         <section class="score-container">
 
             <div class="score-box">
-                <span>Current Score</span>
-                <strong id="scoreDisplay">0</strong>
+                <span>Score</span>
+                <span id="scoreDisplay">0</span>
             </div>
 
             <div class="score-box">
                 <span>High Score</span>
-                <strong id="highScoreDisplay">0</strong>
+                <span id="highScoreDisplay">0</span>
             </div>
 
         </section>
 
-        <!-- Game Canvas Section -->
+
+        <!-- GAME CANVAS -->
+
         <section class="game-area">
+
+            <!--
+                Main game drawing area.
+
+                Logical resolution: 960 x 450 pixels.
+                The hamster, cats, dogs, house interior,
+                sofa, and furniture will be drawn using JavaScript Canvas.
+            -->
 
             <canvas
                 id="gameCanvas"
                 width="960"
                 height="450"
                 aria-label="Run Hamster Run gameplay area">
-                Your browser does not support HTML5 Canvas.
+                Your browser does not support HTML Canvas.
             </canvas>
 
-            <!-- Game Over / Start Overlay -->
+
+            <!-- GAME OVER / START OVERLAY -->
+
             <div id="gameOverlay" class="game-overlay">
 
                 <!-- CUSTOMIZATION AND ADJUSTMENT: Change the Game Over heading here. -->
@@ -85,72 +94,56 @@
 
                 <!-- CUSTOMIZATION AND ADJUSTMENT: Change the Game Over message here. -->
                 <p id="overlayMessage">
-                    Help the hamster escape the cats and dogs!
+                    Help your hamster escape the cats and dogs!
                     How far can you run?
                 </p>
+
+                <!-- START / RESTART BUTTON -->
+
+                <button
+                    id="startButton"
+                    type="button"
+                    data-start-text="Start Game"
+                    data-restart-text="Restart Game">
+
+                    Start Game
+
+                </button>
 
             </div>
 
         </section>
 
-        <!-- Game Controls -->
-        <section class="game-controls">
 
-            <!-- CUSTOMIZATION AND ADJUSTMENT:
-                 Change the Start and Restart button labels here.
-                 JavaScript will reuse these data attributes. -->
-            <button
-                id="startButton"
-                type="button"
-                data-start-text="Start Game"
-                data-restart-text="Restart Game">
-                Start Game
-            </button>
+        <!-- GAME INSTRUCTIONS -->
 
-            <!-- Asset Loading Status -->
-            <p id="assetStatus" aria-live="polite">
-                Game is ready to load!
-            </p>
-
-        </section>
-
-        <!-- Gameplay Instructions -->
         <section class="instructions">
 
             <h2>How to Play</h2>
 
-            <!-- CUSTOMIZATION AND ADJUSTMENT: Change gameplay instructions here. -->
+            <!-- CUSTOMIZATION AND ADJUSTMENT: Change the gameplay instructions here. -->
             <p id="gameInstructions">
-                Help your hamster escape the chasing pets!
-
-                <br><br>
-
-                <strong>SPACE</strong> – Jump
-
-                <br>
-
-                <strong>ARROW UP ↑</strong> – Jump
-
-                <br>
-
-                <strong>CLICK</strong> – Jump
-
-                <br>
-
-                <strong>TAP</strong> – Jump
-
-                <br><br>
-
-                Avoid cats and dogs while running through the house.
+                Press SPACE or ARROW UP, click the game area,
+                or tap the screen to make your hamster jump.
+                Avoid the cats and dogs as you run through the house.
                 The longer you survive, the higher your score!
             </p>
 
         </section>
 
+
+        <!-- ASSET LOADING STATUS -->
+
+        <p id="assetStatus" aria-live="polite">
+            Game is ready!
+        </p>
+
     </main>
 
-    <!-- External JavaScript file -->
+
+    <!-- Link to the external JavaScript file -->
     <script src="script.js"></script>
 
 </body>
+
 </html>
